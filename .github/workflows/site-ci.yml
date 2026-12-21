@@ -7,10 +7,14 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: hello-world-site-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   site:
     if: github.repository == 'darekcze/hello-world' && github.event.repository.fork == false
-    runs-on: dc4i-public-hello-world-vz
+    runs-on: ${{ format('dc4i-public-hello-world-vz-{0}-{1}', github.run_id, github.run_attempt) }}
     timeout-minutes: 3
     steps:
       - name: Verify the exact pushed site offline
