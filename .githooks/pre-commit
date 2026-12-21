@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+git show :scripts/check-site.py | python3 -I -B - --staged

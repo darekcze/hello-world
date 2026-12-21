@@ -88,3 +88,9 @@ Want to add even more code and fun styles to your GitHub Pages website? [Follow 
 ## Everything you need to know about GitHub
 
 Getting started is the hardest part. If there’s anything you’d like to know as you get started with GitHub, try searching [GitHub Help](https://help.github.com). Our documentation has tutorials on everything from changing your repository settings to configuring GitHub from your command line.
+
+## Local site checks
+
+Run `python3 -I -B scripts/check-site.py` from the repository root to check the HTML and its local stylesheet. The check works offline.
+
+Enable the same check for ordinary commits with `git config --local core.hooksPath .githooks`. If your clone already uses a hook manager, have it invoke `.githooks/pre-commit`. The hook reads the files staged for the commit.
