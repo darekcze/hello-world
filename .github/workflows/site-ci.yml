@@ -1,0 +1,26 @@
+name: Hello World isolated CI
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  site:
+    if: github.repository == 'darekcze/hello-world' && github.event.repository.fork == false
+    runs-on: dc4i-public-hello-world-vz
+    timeout-minutes: 3
+    steps:
+      - name: Verify the exact pushed site offline
+        shell: bash
+        run: |
+          set -euo pipefail
+          checkout=$(mktemp -d "$RUNNER_TEMP/hello-world.XXXXXX")
+          git -C "$checkout" init --quiet
+          git -C "$checkout" fetch --quiet --depth=1 --no-tags https://github.com/darekcze/hello-world.git "$GITHUB_SHA"
+          test "$(git -C "$checkout" rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git -C "$checkout" checkout --quiet --detach FETCH_HEAD
+          cd "$checkout"
+          unshare --user --map-current-user --net -- /usr/bin/python3 -I -B scripts/check-site.py
