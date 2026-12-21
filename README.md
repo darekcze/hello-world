@@ -96,3 +96,5 @@ Run `python3 -I -B scripts/check-site.py` from the repository root to check the 
 Enable the same check for ordinary commits with `git config --local core.hooksPath .githooks`. If your clone already uses a hook manager, have it invoke `.githooks/pre-commit`. The hook reads the files staged for the commit.
 
 GitHub Actions runs the check on pushes to this repository in an isolated Linux guest. The pull request shows the check for its pushed commit.
+
+Eligible same-repository changes to this README, `index.html`, and `styles.css` merge automatically after the exact commit passes CI. Add the `hold` label to pause automatic merge for a pull request.
